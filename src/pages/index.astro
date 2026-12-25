@@ -1,0 +1,597 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="xVanDat — Code & Tech"
+  description="xVanDat — Code & Tech. Theo dõi trên Facebook, YouTube, GitHub, TikTok, X và Discord."
+  ogUrl="https://xvandat.cv/"
+  activeNav="home"
+  footerLeft="copyright"
+>
+  <main id="main" class="layout">
+    <section class="profile" aria-labelledby="name">
+      <div class="avatar-wrap">
+        <img class="avatar" src="/xvandat.jpg" alt="Ảnh đại diện của xVanDat" data-i18n-alt="avatarAlt" width="712" height="712" fetchpriority="high">
+      </div>
+      <div>
+        <h1 id="name">xVanDat</h1>
+        <p class="role"><span lang="en">Code</span> · <span lang="en">Tech</span></p>
+      </div>
+      <p class="bio" data-i18n="bio">Chia sẻ về lập trình, công nghệ và các dự án cá nhân. Theo dõi hoặc kết nối trực tiếp với mình tại đây.</p>
+    </section>
+
+    <nav class="channels" aria-label="Các kênh liên kết của xVanDat" data-i18n-aria="channelsAria">
+      <div class="featured-grid">
+        <a class="featured-card" href="https://facebook.com/notxvandat" target="_blank" rel="noopener noreferrer">
+          <div class="featured-top">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.02 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.09 24 12.07Z"/></svg>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </div>
+          <div class="featured-bottom">
+            <span class="featured-name">Facebook</span>
+            <div class="featured-meta">
+              <span class="featured-desc" data-i18n="fbDesc">Cập nhật &amp; kết nối</span>
+              <span class="handle">@notxvandat</span>
+            </div>
+          </div>
+          <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+        </a>
+
+        <a class="featured-card" href="https://youtube.com/@xVanDat" target="_blank" rel="noopener noreferrer">
+          <div class="featured-top">
+            <span class="icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </div>
+          <div class="featured-bottom">
+            <span class="featured-name">YouTube</span>
+            <div class="featured-meta">
+              <span class="featured-desc" data-i18n="ytDesc">Video &amp; chia sẻ</span>
+              <span class="handle">@xVanDat</span>
+            </div>
+          </div>
+          <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+        </a>
+      </div>
+
+      <ul class="secondary-list">
+        <li class="secondary-item">
+          <a class="row-link" href="https://github.com/xVanDat" target="_blank" rel="noopener noreferrer">
+            <span class="row-left">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </span>
+              <span class="row-name">GitHub</span>
+            </span>
+            <span class="row-right">
+              <span class="handle">@xVanDat</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+          </a>
+        </li>
+
+        <li class="secondary-item">
+          <a class="row-link" href="https://tiktok.com/@xvandat" target="_blank" rel="noopener noreferrer">
+            <span class="row-left">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .594.047.88.14V9.4a6.33 6.33 0 0 0-1-.08A6.34 6.34 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43V8.69a8.16 8.16 0 0 0 4.77 1.52V6.79a4.85 4.85 0 0 1-1.04-.1Z"/></svg>
+              </span>
+              <span class="row-name">TikTok</span>
+            </span>
+            <span class="row-right">
+              <span class="handle">@xvandat</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+          </a>
+        </li>
+
+        <li class="secondary-item">
+          <a class="row-link" href="https://x.com/notxvandat" target="_blank" rel="noopener noreferrer">
+            <span class="row-left">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+              </span>
+              <span class="row-name">X</span>
+            </span>
+            <span class="row-right">
+              <span class="handle">@notxvandat</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+          </a>
+        </li>
+
+        <li class="secondary-item">
+          <button class="row-link" type="button" id="discordButton" data-copied="false">
+            <span class="row-left">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.25a18.27 18.27 0 0 0-5.48 0c-.17-.39-.41-.87-.62-1.25a.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.68 4.37a.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+              </span>
+              <span class="row-name">Discord</span>
+            </span>
+            <span class="row-right">
+              <span class="handle">xvandat</span>
+              <span class="copy-pill" id="discordPill">Sao chép</span>
+            </span>
+          </button>
+        </li>
+
+        <li class="secondary-item">
+          <a class="row-link" href="https://tracker.gg/valorant/profile/riot/xVanDat%2309249" target="_blank" rel="noopener noreferrer">
+            <span class="row-left">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+              </span>
+              <span class="row-name" lang="en">Valorant Tracker</span>
+            </span>
+            <span class="row-right">
+              <span class="handle">xVanDat#09249</span>
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </span>
+            <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </main>
+
+  <div slot="after-shell" class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" title="Bấm để đóng" data-i18n-title="toastClose"></div>
+
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: center;
+      gap: 64px;
+      padding: 52px 0;
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .avatar-wrap {
+      width: 216px;
+      height: 216px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-photo);
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .bio {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      max-width: 30ch;
+      text-wrap: pretty;
+    }
+
+    .channels {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .featured-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 148px;
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card), var(--inset-top);
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .featured-card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .featured-card:active {
+      background: var(--card-active);
+      transform: scale(0.99);
+    }
+
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--card-active);
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .icon-box svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .arrow {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      color: var(--muted);
+      transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .featured-card:hover .arrow,
+    .row-link:hover .arrow {
+      color: var(--accent);
+      transform: translate(2px, -2px);
+    }
+
+    .featured-bottom {
+      margin-top: 22px;
+    }
+
+    .featured-name {
+      display: block;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .featured-desc {
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    .handle {
+      font: 400 0.8125rem/1.4 var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .secondary-list {
+      list-style: none;
+      margin: 0;
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card), var(--inset-top);
+    }
+
+    .secondary-item + .secondary-item {
+      border-top: 1px solid var(--line);
+    }
+
+    .row-link {
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: background 0.18s var(--ease), transform 0.12s var(--ease);
+    }
+
+    .row-link:hover {
+      background: var(--card-hover);
+    }
+
+    .row-link:active {
+      background: var(--card-active);
+      transform: scale(0.994);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .row-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      transition: color 0.18s var(--ease);
+    }
+
+    .row-icon svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+    }
+
+    .row-link:hover .row-icon {
+      color: var(--text);
+    }
+
+    .row-name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--muted);
+      flex: 0 0 auto;
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .row-link:hover .copy-pill {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    .row-link[data-copied="true"] .copy-pill {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 20;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      width: max-content;
+      max-width: calc(100% - 32px);
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      opacity: 0;
+      visibility: hidden;
+      cursor: pointer;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 28px 0 36px;
+      }
+
+      .profile {
+        display: grid;
+        grid-template-columns: 84px minmax(0, 1fr);
+        column-gap: 18px;
+        align-items: center;
+      }
+
+      .avatar-wrap {
+        width: 84px;
+        height: 84px;
+        border-radius: 16px;
+        margin-bottom: 0;
+        grid-row: span 2;
+      }
+
+      .bio {
+        grid-column: 1 / -1;
+        max-width: none;
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .featured-card {
+        min-height: 112px;
+        padding: 18px;
+      }
+
+      .featured-bottom {
+        margin-top: 14px;
+      }
+
+      .row-link {
+        padding: 12px;
+      }
+
+      .handle {
+        font-size: 0.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .featured-card:hover,
+      .featured-card:active,
+      .row-link:active,
+      .featured-card:hover .arrow,
+      .row-link:hover .arrow { transform: none; }
+      .toast { transform: translate(-50%, 0); }
+    }
+  </style>
+
+  <script is:inline>
+    window.__PAGE_I18N__ = {
+      vi: {
+        _metaDesc: 'xVanDat — Code & Tech. Theo dõi trên Facebook, YouTube, GitHub, TikTok, X và Discord.',
+        avatarAlt: 'Ảnh đại diện của xVanDat',
+        bio: 'Chia sẻ về lập trình, công nghệ và các dự án cá nhân. Theo dõi hoặc kết nối trực tiếp với mình tại đây.',
+        channelsAria: 'Các kênh liên kết của xVanDat',
+        fbDesc: 'Cập nhật & kết nối',
+        ytDesc: 'Video & chia sẻ',
+        copy: 'Sao chép',
+        copied: 'Đã chép',
+        toastCopied: 'Đã sao chép Discord: xvandat',
+        toastFallback: 'Tên Discord: xvandat',
+        toastClose: 'Bấm để đóng',
+      },
+      en: {
+        _metaDesc: 'xVanDat — Code & Tech. Follow on Facebook, YouTube, GitHub, TikTok, X, and Discord.',
+        avatarAlt: 'xVanDat profile picture',
+        bio: 'Sharing code, tech, and personal projects. Follow along or reach out directly here.',
+        channelsAria: 'xVanDat social links',
+        fbDesc: 'Updates & connect',
+        ytDesc: 'Videos & tech',
+        copy: 'Copy',
+        copied: 'Copied',
+        toastCopied: 'Copied Discord: xvandat',
+        toastFallback: 'Discord username: xvandat',
+        toastClose: 'Click to dismiss',
+      },
+    };
+
+    (() => {
+      const discordButton = document.getElementById('discordButton');
+      const discordPill = document.getElementById('discordPill');
+      const toast = document.getElementById('toast');
+      let resetTimer;
+      let copying = false;
+
+      function currentDict() {
+        return window.__SITE__ ? window.__SITE__.mergeDict(window.__SITE__.getLang()) : window.__PAGE_I18N__.vi;
+      }
+
+      function syncDiscordPill() {
+        const t = currentDict();
+        if (discordPill && discordButton) {
+          discordPill.textContent = discordButton.dataset.copied === 'true' ? t.copied : t.copy;
+        }
+      }
+
+      window.addEventListener('site:langchange', syncDiscordPill);
+      if (window.__SITE__) window.__SITE__.applyLang(window.__SITE__.getLang());
+
+      function hideToast() {
+        clearTimeout(resetTimer);
+        discordPill.textContent = currentDict().copy;
+        discordButton.dataset.copied = 'false';
+        toast.classList.remove('visible');
+      }
+
+      toast.addEventListener('click', hideToast);
+
+      function fallbackCopy(value) {
+        const field = document.createElement('textarea');
+        field.value = value;
+        field.readOnly = true;
+        field.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) {}
+        field.remove();
+        discordButton.focus({ preventScroll: true });
+        return copied;
+      }
+
+      discordButton.addEventListener('click', async () => {
+        if (copying) return;
+        copying = true;
+        let copied = false;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText('xvandat');
+            copied = true;
+          }
+        } catch (_) {}
+        if (!copied) copied = fallbackCopy('xvandat');
+        copying = false;
+        clearTimeout(resetTimer);
+        const t = currentDict();
+        discordButton.dataset.copied = String(copied);
+        discordPill.textContent = copied ? t.copied : t.copy;
+        toast.textContent = copied ? t.toastCopied : t.toastFallback;
+        toast.classList.add('visible');
+        resetTimer = setTimeout(hideToast, copied ? 2600 : 6000);
+      });
+    })();
+  </script>
+</BaseLayout>

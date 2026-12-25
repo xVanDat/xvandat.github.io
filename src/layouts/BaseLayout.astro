@@ -1,0 +1,242 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogUrl?: string;
+  ogType?: 'website' | 'article';
+  crumb?: string;
+  crumbHref?: string;
+  activeNav?: 'home' | 'blog' | 'ios';
+  skipLabel?: string;
+  skipI18nKey?: string;
+  footerLeft?: 'copyright' | 'back-home' | 'back-blog';
+}
+
+const {
+  title,
+  description,
+  ogUrl = 'https://xvandat.cv/',
+  ogType = 'website',
+  crumb,
+  crumbHref,
+  activeNav = 'home',
+  skipLabel = 'Đến nội dung chính',
+  skipI18nKey = 'skip',
+  footerLeft = 'copyright',
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#0b0d11">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content="https://xvandat.github.io/xvandat.jpg">
+  <meta property="og:url" content={ogUrl}>
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content="https://xvandat.github.io/xvandat.jpg">
+  <title>{title}</title>
+  <link rel="icon" type="image/jpeg" href="https://xvandat.github.io/xvandat.jpg">
+  <link rel="alternate" type="application/rss+xml" title="xVanDat Blog RSS" href="/rss.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script is:inline>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('theme');
+        const dark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        const savedLang = localStorage.getItem('lang');
+        const sysLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'vi';
+        const lang = (savedLang === 'vi' || savedLang === 'en') ? savedLang : (sysLang.toLowerCase().startsWith('vi') ? 'vi' : 'en');
+        document.documentElement.lang = lang;
+        document.documentElement.dataset.lang = lang;
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n={skipI18nKey}>{skipLabel}</a>
+
+  <div class="shell">
+    <header class="topbar">
+      {crumb ? (
+        <nav class="topbar-left" aria-label="Điều hướng" data-i18n-aria="navAria">
+          <a class="domain-link" href="/" lang="en">xvandat.cv</a>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          {crumbHref ? (
+            <a class="domain-link" href={crumbHref} lang="en">{crumb}</a>
+          ) : (
+            <span class="crumb-current" lang="en" aria-current="page">{crumb}</span>
+          )}
+        </nav>
+      ) : (
+        <span class="domain" lang="en">xvandat.cv</span>
+      )}
+
+      <div class="topbar-right">
+        <a
+          class="top-nav-link"
+          href="/blog"
+          aria-current={activeNav === 'blog' ? 'page' : undefined}
+          data-i18n="navBlog"
+        >Blog</a>
+        <a
+          class="top-nav-link"
+          href="/ios-project"
+          aria-current={activeNav === 'ios' ? 'page' : undefined}
+          data-i18n="iosProjects"
+        >Dự án iOS</a>
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch to English">VI</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển giao diện sáng tối" aria-pressed="true">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/>
+          </svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="site-footer">
+      {footerLeft === 'back-home' ? (
+        <>
+          <a class="back-link" href="/" data-i18n="backHome">← Quay lại trang chủ</a>
+          <p>© 2026 xVanDat</p>
+        </>
+      ) : footerLeft === 'back-blog' ? (
+        <>
+          <a class="back-link" href="/blog" data-i18n="backBlog">← Quay lại Blog</a>
+          <p>© 2026 xVanDat</p>
+        </>
+      ) : (
+        <>
+          <p>© 2026 xVanDat</p>
+          <p lang="en">GitHub Pages</p>
+        </>
+      )}
+    </footer>
+  </div>
+
+  <slot name="after-shell" />
+
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const langToggle = document.getElementById('langToggle');
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      const sharedDict = {
+        vi: {
+          skip: 'Đến nội dung chính',
+          navAria: 'Điều hướng',
+          navBlog: 'Blog',
+          iosProjects: 'Dự án iOS',
+          backHome: '← Quay lại trang chủ',
+          backBlog: '← Quay lại Blog',
+          newTab: ' (mở tab mới)',
+          themeLight: 'Chuyển sang giao diện sáng',
+          themeDark: 'Chuyển sang giao diện tối',
+          langSwitchAria: 'Switch to English',
+        },
+        en: {
+          skip: 'Skip to main content',
+          navAria: 'Navigation',
+          navBlog: 'Blog',
+          iosProjects: 'iOS Projects',
+          backHome: '← Back to home',
+          backBlog: '← Back to Blog',
+          newTab: ' (opens in new tab)',
+          themeLight: 'Switch to light theme',
+          themeDark: 'Switch to dark theme',
+          langSwitchAria: 'Chuyển sang Tiếng Việt',
+        },
+      };
+
+      function getLang() {
+        return root.dataset.lang === 'en' ? 'en' : 'vi';
+      }
+
+      function mergeDict(lang) {
+        const pageDict = window.__PAGE_I18N__ && window.__PAGE_I18N__[lang];
+        return Object.assign({}, sharedDict[lang] || sharedDict.vi, pageDict || {});
+      }
+
+      function syncTheme() {
+        const dark = root.dataset.theme === 'dark';
+        const t = mergeDict(getLang());
+        if (themeToggle) {
+          themeToggle.setAttribute('aria-pressed', String(dark));
+          themeToggle.setAttribute('aria-label', dark ? t.themeLight : t.themeDark);
+        }
+        if (metaTheme) metaTheme.content = dark ? '#0b0d11' : '#f5f7fa';
+      }
+
+      function applyLang(lang) {
+        const t = mergeDict(lang);
+        root.lang = lang;
+        root.dataset.lang = lang;
+        if (t._title) document.title = t._title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && t._metaDesc) metaDesc.content = t._metaDesc;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (t[key] !== undefined) el.textContent = t[key];
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const key = el.dataset.i18nAria;
+          if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+          const key = el.dataset.i18nAlt;
+          if (t[key] !== undefined) el.setAttribute('alt', t[key]);
+        });
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.dataset.i18nTitle;
+          if (t[key] !== undefined) el.setAttribute('title', t[key]);
+        });
+        if (langToggle) {
+          langToggle.textContent = lang.toUpperCase();
+          langToggle.setAttribute('aria-label', t.langSwitchAria);
+        }
+        syncTheme();
+        window.dispatchEvent(new CustomEvent('site:langchange', { detail: { lang, dict: t } }));
+      }
+
+      window.__SITE__ = { getLang, mergeDict, applyLang };
+
+      applyLang(getLang());
+
+      if (langToggle) {
+        langToggle.addEventListener('click', () => {
+          const next = getLang() === 'vi' ? 'en' : 'vi';
+          try { localStorage.setItem('lang', next); } catch (_) {}
+          applyLang(next);
+        });
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('theme', root.dataset.theme); } catch (_) {}
+          syncTheme();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

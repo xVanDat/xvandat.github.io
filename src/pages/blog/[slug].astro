@@ -1,0 +1,417 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newerPost: index > 0 ? posts[index - 1] : null,
+      olderPost: index < posts.length - 1 ? posts[index + 1] : null,
+    },
+  }));
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post);
+
+const wordCount = (post.body || '').trim().split(/\s+/).filter(Boolean).length;
+const readMinutes = Math.max(1, Math.round(wordCount / 220));
+const dateStr = post.data.pubDate.toISOString().slice(0, 10);
+const updatedStr = post.data.updatedDate ? post.data.updatedDate.toISOString().slice(0, 10) : null;
+const otherLang = post.data.lang === 'vi' ? 'en' : 'vi';
+---
+<BaseLayout
+  title={`${post.data.title} — xVanDat`}
+  description={post.data.description}
+  ogUrl={`https://xvandat.cv/blog/${post.id}/`}
+  ogType="article"
+  crumb="blog"
+  crumbHref="/blog"
+  activeNav="blog"
+  skipLabel="Đến nội dung bài viết"
+  skipI18nKey="skipArticle"
+  footerLeft="back-blog"
+>
+  <main id="main" class="article-wrap">
+    <article class="article" lang={post.data.lang}>
+      <header class="article-head">
+        <div class="article-meta">
+          <time datetime={post.data.pubDate.toISOString()}>{dateStr}</time>
+          <span aria-hidden="true">·</span>
+          <span class="read-time" data-minutes={readMinutes}>
+            {post.data.lang === 'en' ? `${readMinutes} min read` : `${readMinutes} phút đọc`}
+          </span>
+          {updatedStr && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                <span data-i18n="updatedLabel">Cập nhật</span> {updatedStr}
+              </span>
+            </>
+          )}
+          {post.data.translationSlug && (
+            <>
+              <span aria-hidden="true">·</span>
+              <a class="translation-link" href={`/blog/${post.data.translationSlug}/`}>
+                {otherLang === 'en' ? 'Read in English' : 'Đọc bản Tiếng Việt'}
+              </a>
+            </>
+          )}
+        </div>
+        <h1>{post.data.title}</h1>
+        <p class="article-lead">{post.data.description}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+
+    {(newerPost || olderPost) && (
+      <nav class="post-nav" aria-label="Bài viết khác" data-i18n-aria="postNavAria">
+        {newerPost ? (
+          <a class="post-nav-card" href={`/blog/${newerPost.id}/`}>
+            <span class="post-nav-label" data-i18n="newerPost">← Bài mới hơn</span>
+            <span class="post-nav-title" lang={newerPost.data.lang}>{newerPost.data.title}</span>
+          </a>
+        ) : <span />}
+        {olderPost ? (
+          <a class="post-nav-card post-nav-next" href={`/blog/${olderPost.id}/`}>
+            <span class="post-nav-label" data-i18n="olderPost">Bài cũ hơn →</span>
+            <span class="post-nav-title" lang={olderPost.data.lang}>{olderPost.data.title}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    )}
+  </main>
+
+  <style>
+    .article-wrap {
+      padding: 48px 0 64px;
+      flex: 1;
+    }
+
+    .article {
+      max-width: 68ch;
+      margin-inline: auto;
+    }
+
+    .article-head {
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font: 400 0.8125rem/1.4 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .translation-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.4vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .article-lead {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 1.03125rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .prose {
+      font-size: 1rem;
+      line-height: 1.78;
+      color: var(--text);
+    }
+
+    .prose :global(h2) {
+      margin: 2.25em 0 0.75em;
+      font-size: 1.375rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      scroll-margin-top: 2rem;
+    }
+
+    .prose :global(h3) {
+      margin: 1.75em 0 0.6em;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    .prose :global(p) {
+      margin: 0 0 1.25em;
+      text-wrap: pretty;
+    }
+
+    .prose :global(a) {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .prose :global(a:hover) {
+      text-decoration-thickness: 2px;
+    }
+
+    .prose :global(ul),
+    .prose :global(ol) {
+      margin: 0 0 1.35em;
+      padding-left: 1.5em;
+    }
+
+    .prose :global(li) {
+      margin-bottom: 0.45em;
+    }
+
+    .prose :global(blockquote) {
+      margin: 1.5em 0;
+      padding: 4px 0 4px 18px;
+      border-left: 2px solid var(--accent);
+      color: var(--muted);
+    }
+
+    .prose :global(blockquote p:last-child) {
+      margin-bottom: 0;
+    }
+
+    .prose :global(code) {
+      font-family: var(--mono);
+      font-size: 0.875em;
+    }
+
+    .prose :global(:not(pre) > code) {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+    }
+
+    .prose :global(.code-block-wrap) {
+      position: relative;
+      margin: 1.5em 0;
+    }
+
+    .prose :global(pre) {
+      margin: 1.5em 0;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--code-bg) !important;
+      overflow-x: auto;
+      line-height: 1.65;
+    }
+
+    .prose :global(.code-block-wrap pre) {
+      margin: 0;
+      padding-top: 42px;
+    }
+
+    .prose :global(.code-copy-btn) {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      min-height: 28px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--muted);
+      font: 500 0.75rem/1 var(--sans);
+      cursor: pointer;
+      transition: color 0.16s var(--ease), border-color 0.16s var(--ease), background 0.16s var(--ease);
+    }
+
+    .prose :global(.code-copy-btn:hover) {
+      color: var(--text);
+      border-color: var(--accent-border);
+    }
+
+    .prose :global(.code-copy-btn[data-copied="true"]) {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .prose :global(hr) {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 2em 0;
+    }
+
+    .prose :global(img) {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      margin: 1.6em 0;
+    }
+
+    .prose :global(table) {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5em 0;
+      font-size: 0.9rem;
+    }
+
+    .prose :global(th),
+    .prose :global(td) {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prose :global(th) {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .post-nav {
+      max-width: 68ch;
+      margin: 48px auto 0;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .post-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .post-nav-card:hover {
+      border-color: var(--accent-border);
+      background: var(--card-hover);
+    }
+
+    .post-nav-next {
+      text-align: right;
+    }
+
+    .post-nav-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .post-nav-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    @media (max-width: 680px) {
+      .article-wrap {
+        padding: 32px 0 44px;
+      }
+
+      .post-nav {
+        grid-template-columns: 1fr;
+      }
+
+      .post-nav-next {
+        text-align: left;
+      }
+    }
+  </style>
+
+  <script is:inline>
+    window.__PAGE_I18N__ = {
+      vi: {
+        skipArticle: 'Đến nội dung bài viết',
+        updatedLabel: 'Cập nhật',
+        postNavAria: 'Bài viết khác',
+        newerPost: '← Bài mới hơn',
+        olderPost: 'Bài cũ hơn →',
+        copyCode: 'Sao chép',
+        copiedCode: 'Đã chép',
+      },
+      en: {
+        skipArticle: 'Skip to article content',
+        updatedLabel: 'Updated',
+        postNavAria: 'More posts',
+        newerPost: '← Newer post',
+        olderPost: 'Older post →',
+        copyCode: 'Copy',
+        copiedCode: 'Copied',
+      },
+    };
+    if (window.__SITE__) window.__SITE__.applyLang(window.__SITE__.getLang());
+
+    (() => {
+      function dict() {
+        return window.__SITE__ ? window.__SITE__.mergeDict(window.__SITE__.getLang()) : window.__PAGE_I18N__.vi;
+      }
+
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'code-block-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = dict().copyCode;
+        wrap.appendChild(btn);
+
+        let timer;
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.dataset.copied = 'true';
+            btn.textContent = dict().copiedCode;
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.dataset.copied = 'false';
+              btn.textContent = dict().copyCode;
+            }, 2000);
+          } catch (_) {}
+        });
+      });
+
+      window.addEventListener('site:langchange', () => {
+        const t = dict();
+        document.querySelectorAll('.code-copy-btn').forEach((btn) => {
+          btn.textContent = btn.dataset.copied === 'true' ? t.copiedCode : t.copyCode;
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

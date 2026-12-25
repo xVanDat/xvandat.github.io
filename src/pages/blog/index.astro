@@ -1,0 +1,355 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const hasVi = allPosts.some((p) => p.data.lang === 'vi');
+const hasEn = allPosts.some((p) => p.data.lang === 'en');
+const hasBothLangs = hasVi && hasEn;
+
+function formatDate(date: Date) {
+  return date.toISOString().slice(0, 10);
+}
+---
+<BaseLayout
+  title="Blog — xVanDat"
+  description="Ghi chú về lập trình, công nghệ, iOS và các dự án cá nhân của xVanDat."
+  ogUrl="https://xvandat.cv/blog/"
+  crumb="blog"
+  activeNav="blog"
+  skipLabel="Đến danh sách bài viết"
+  skipI18nKey="skipBlog"
+  footerLeft="back-home"
+>
+  <main id="main" class="content">
+    <header class="page-head">
+      <div class="head-row">
+        <h1>Blog</h1>
+        <a class="rss-link" href="/rss.xml" aria-label="RSS Feed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 11a9 9 0 0 1 9 9"/>
+            <path d="M4 4a16 16 0 0 1 16 16"/>
+            <circle cx="5" cy="19" r="1"/>
+          </svg>
+          <span lang="en">RSS</span>
+        </a>
+      </div>
+      <p class="page-desc" data-i18n="blogDesc">Ghi chú về lập trình, công nghệ, iOS và các dự án cá nhân.</p>
+
+      {hasBothLangs && (
+        <div class="filter-bar" role="group" aria-label="Lọc theo ngôn ngữ" data-i18n-aria="filterAria">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Tất cả</button>
+          <button class="filter-btn" type="button" data-filter="vi" aria-pressed="false">VI</button>
+          <button class="filter-btn" type="button" data-filter="en" aria-pressed="false">EN</button>
+        </div>
+      )}
+    </header>
+
+    {allPosts.length === 0 ? (
+      <section class="empty-state" aria-live="polite">
+        <p class="empty-title" data-i18n="emptyTitle">Chưa có bài viết nào.</p>
+        <p class="empty-desc" data-i18n="emptyDesc">Bài viết đầu tiên đang được chuẩn bị và sẽ sớm xuất hiện tại đây.</p>
+      </section>
+    ) : (
+      <ol class="post-list" id="postList">
+        {allPosts.map((post) => (
+          <li class="post-item" data-post-lang={post.data.lang}>
+            <a class="post-row" href={`/blog/${post.id}/`}>
+              <time class="post-date" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <div class="post-main">
+                <div class="post-title-row">
+                  <span class="post-title" lang={post.data.lang}>{post.data.title}</span>
+                  {hasBothLangs && (
+                    <span class="post-lang-tag" lang="en">{post.data.lang.toUpperCase()}</span>
+                  )}
+                </div>
+                <p class="post-desc" lang={post.data.lang}>{post.data.description}</p>
+              </div>
+              <svg class="post-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )}
+  </main>
+
+  <style>
+    .content {
+      padding: 48px 0 64px;
+      flex: 1;
+    }
+
+    .page-head {
+      margin-bottom: 36px;
+    }
+
+    .head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .rss-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font: 500 0.8125rem/1 var(--mono);
+      color: var(--muted);
+      transition: color 0.18s var(--ease), border-color 0.18s var(--ease), background 0.18s var(--ease);
+    }
+
+    .rss-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .rss-link:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--card-hover);
+    }
+
+    .page-desc {
+      margin: 12px 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .filter-bar {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+
+    .empty-state {
+      padding: 40px 28px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card), var(--inset-top);
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .empty-desc {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      text-wrap: pretty;
+    }
+
+    .post-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .post-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .post-item[hidden] {
+      display: none;
+    }
+
+    .post-row {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr) 20px;
+      align-items: baseline;
+      gap: 24px;
+      padding: 22px 14px;
+      margin-inline: -14px;
+      border-radius: 12px;
+      transition: background 0.18s var(--ease);
+    }
+
+    .post-row:hover {
+      background: var(--card);
+    }
+
+    .post-row:active {
+      background: var(--card-active);
+    }
+
+    .post-date {
+      font: 400 0.8125rem/1.5 var(--mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .post-main {
+      min-width: 0;
+    }
+
+    .post-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .post-title {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      transition: color 0.18s var(--ease);
+    }
+
+    .post-row:hover .post-title {
+      color: var(--accent);
+    }
+
+    .post-lang-tag {
+      font: 500 0.6875rem/1 var(--mono);
+      padding: 3px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+    }
+
+    .post-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      max-width: 62ch;
+      text-wrap: pretty;
+    }
+
+    .post-arrow {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      align-self: center;
+      transition: color 0.18s var(--ease), transform 0.18s var(--ease);
+    }
+
+    .post-row:hover .post-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 680px) {
+      .content {
+        padding: 32px 0 44px;
+      }
+
+      .page-head {
+        margin-bottom: 24px;
+      }
+
+      .post-row {
+        grid-template-columns: minmax(0, 1fr) 18px;
+        gap: 6px 14px;
+        padding: 18px 10px;
+        margin-inline: -10px;
+      }
+
+      .post-date {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .post-row:hover .post-arrow { transform: none; }
+    }
+  </style>
+
+  <script is:inline>
+    window.__PAGE_I18N__ = {
+      vi: {
+        _title: 'Blog — xVanDat',
+        _metaDesc: 'Ghi chú về lập trình, công nghệ, iOS và các dự án cá nhân của xVanDat.',
+        skipBlog: 'Đến danh sách bài viết',
+        blogDesc: 'Ghi chú về lập trình, công nghệ, iOS và các dự án cá nhân.',
+        filterAria: 'Lọc theo ngôn ngữ',
+        filterAll: 'Tất cả',
+        emptyTitle: 'Chưa có bài viết nào.',
+        emptyDesc: 'Bài viết đầu tiên đang được chuẩn bị và sẽ sớm xuất hiện tại đây.',
+      },
+      en: {
+        _title: 'Blog — xVanDat',
+        _metaDesc: 'Notes on code, tech, iOS, and personal projects by xVanDat.',
+        skipBlog: 'Skip to blog posts',
+        blogDesc: 'Notes on code, tech, iOS, and personal projects.',
+        filterAria: 'Filter by language',
+        filterAll: 'All',
+        emptyTitle: 'No posts yet.',
+        emptyDesc: 'The first article is on the way and will appear here soon.',
+      },
+    };
+    if (window.__SITE__) window.__SITE__.applyLang(window.__SITE__.getLang());
+
+    (() => {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const items = document.querySelectorAll('.post-item');
+      if (!buttons.length) return;
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          items.forEach((item) => {
+            const show = filter === 'all' || item.dataset.postLang === filter;
+            item.hidden = !show;
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

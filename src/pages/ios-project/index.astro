@@ -1,0 +1,352 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const apps = [
+  {
+    name: 'IconChanger-TS',
+    icon: '/ios-project/icons/iconchanger-ts.jpg',
+    descKey: 'descIconChanger',
+    descVi: 'Tùy chỉnh trực tiếp biểu tượng ứng dụng iOS thông qua IconCache trên TrollStore, giữ nguyên hệ thống mà không cần jailbreak.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/xVanDat/IconChanger-TS/releases/download/v1.0.0/IconChanger-TS.tipa',
+    sourceUrl: 'https://github.com/xVanDat/IconChanger-TS/',
+    priority: true,
+  },
+  {
+    name: 'TrollVerify',
+    icon: '/ios-project/icons/trollverify.jpg',
+    descKey: 'descTrollVerify',
+    descVi: 'Kiểm tra nhanh tình trạng thiết bị iOS nhằm phát hiện dấu hiệu bypass Activation Lock, ẩn iCloud hoặc chặn khôi phục cài đặt gốc (Factory Reset).',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/example-placeholder/TrollVerify/releases/latest/download/TrollVerify.tipa',
+    sourceUrl: 'https://github.com/example-placeholder/TrollVerify',
+  },
+  {
+    name: 'RoleChat',
+    icon: '/ios-project/icons/rolechat.jpg',
+    descKey: 'descRoleChat',
+    descVi: 'Ứng dụng trò chuyện nhập vai (roleplay) cùng AI hỗ trợ định dạng Markdown đầy đủ và kết nối linh hoạt với nhiều API từ các nền tảng AI khác nhau.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/xVanDat/RoleChat/releases/download/v1.1/RoleChat.tipa',
+    sourceUrl: 'https://github.com/xVanDat/RoleChat/',
+  },
+  {
+    name: 'Tag & LRC Editor',
+    icon: '/ios-project/icons/tag-lrc-editor.jpg',
+    descKey: 'descTagLrc',
+    descVi: 'Chỉnh sửa thẻ metadata tệp âm thanh MP3 kết hợp trình biên tập lời bài hát LRC hiện đại, hỗ trợ tự động tra cứu thông tin bài hát từ Internet.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/xVanDat/Tag-and-LRC-Editor/releases/download/v1.0.0/TagAndLRCEditor-unsigned.ipa',
+    sourceUrl: 'https://github.com/xVanDat/Tag-and-LRC-Editor/',
+  },
+  {
+    name: 'AudioDiagTS',
+    icon: '/ios-project/icons/audiodiagts.jpg',
+    descKey: 'descAudioDiag',
+    descVi: 'Công cụ chẩn đoán phần cứng âm thanh trên TrollStore, hỗ trợ phát hiện sớm lỗi Audio IC — đặc biệt hữu ích cho dòng iPhone 7 và iPhone 7 Plus.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/example-placeholder/AudioDiagTS/releases/latest/download/AudioDiagTS.tipa',
+    sourceUrl: 'https://github.com/example-placeholder/AudioDiagTS',
+  },
+  {
+    name: 'ClearCFU',
+    icon: '/ios-project/icons/clearcfu.jpg',
+    descKey: 'descClearCfu',
+    descVi: 'Gỡ bỏ gọn gàng các thông báo gợi ý cứng đầu trong ứng dụng Cài đặt iOS như cảnh báo đầy dung lượng iCloud hay nhắc cập nhật phiên bản mới.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/example-placeholder/ClearCFU/releases/latest/download/ClearCFU.tipa',
+    sourceUrl: 'https://github.com/example-placeholder/ClearCFU',
+  },
+  {
+    name: 'PanicDiag',
+    icon: '/ios-project/icons/panicdiag.jpg',
+    descKey: 'descPanicDiag',
+    descVi: 'Phân tích tự động tệp nhật ký hệ thống IPS (Panic Full và Reset Counter) để khoanh vùng và chẩn đoán nguyên nhân lỗi phần cứng trên thiết bị iOS.',
+    trollUrl: 'apple-magnifier://install?url=https://github.com/example-placeholder/PanicDiag/releases/latest/download/PanicDiag.tipa',
+    sourceUrl: 'https://github.com/example-placeholder/PanicDiag',
+  },
+];
+---
+<BaseLayout
+  title="Dự án iOS — xVanDat"
+  description="Các dự án ứng dụng iOS chạy trên TrollStore của xVanDat: IconChanger-TS, TrollVerify, RoleChat, Tag & LRC Editor, AudioDiagTS, ClearCFU và PanicDiag."
+  ogUrl="https://xvandat.cv/ios-project/"
+  crumb="ios-project"
+  activeNav="ios"
+  skipLabel="Đến danh sách dự án iOS"
+  skipI18nKey="skipIos"
+  footerLeft="back-home"
+>
+  <main id="main" class="content">
+    <header class="page-head">
+      <h1 data-i18n="heading">Các dự án iOS của mình</h1>
+      <p class="page-desc" data-i18n="pageDesc">Các ứng dụng iOS chạy trực tiếp trên TrollStore không cần jailbreak.</p>
+    </header>
+
+    <section class="app-list" aria-label="Danh sách ứng dụng iOS" data-i18n-aria="listAria">
+      {apps.map((app) => (
+        <article class="app-card">
+          <div class="app-icon-wrap">
+            <img
+              class="app-icon"
+              src={app.icon}
+              alt={`Biểu tượng ứng dụng ${app.name}`}
+              width="512"
+              height="512"
+              fetchpriority={app.priority ? 'high' : undefined}
+            />
+          </div>
+          <div class="app-body">
+            <h2 class="app-title" lang="en">{app.name}</h2>
+            <p class="app-desc" data-i18n={app.descKey}>{app.descVi}</p>
+            <div class="app-actions">
+              <a class="btn btn-primary" href={app.trollUrl}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4-4m4 4 4-4"/>
+                  <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                </svg>
+                <span data-i18n="openTrollStore">Mở bằng TrollStore</span>
+              </a>
+              <a class="btn btn-secondary" href={app.sourceUrl} target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+                </svg>
+                <span data-i18n="viewSource">Xem mã nguồn</span>
+                <span class="sr-only" data-i18n="newTab"> (mở tab mới)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+
+  <style>
+    .content {
+      padding: 48px 0 64px;
+      flex: 1;
+    }
+
+    .page-head {
+      margin-bottom: 36px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    .page-desc {
+      margin: 12px 0 0;
+      max-width: 58ch;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .app-card {
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      align-items: start;
+      gap: 28px;
+      padding: 28px;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card), var(--inset-top);
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .app-card:hover {
+      border-color: var(--line-strong);
+    }
+
+    .app-icon-wrap {
+      width: 112px;
+      height: 112px;
+      border-radius: 22.5%;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-icon);
+      flex: 0 0 112px;
+    }
+
+    .app-icon {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .app-desc {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+
+    .app-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.12s var(--ease);
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px;
+      flex: 0 0 17px;
+      display: block;
+    }
+
+    .btn:active {
+      transform: scale(0.975);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card-active);
+      color: var(--text);
+      border: 1px solid var(--line-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-hover);
+      border-color: var(--accent-border);
+    }
+
+    @media (max-width: 680px) {
+      .content {
+        padding: 32px 0 44px;
+      }
+
+      .page-head {
+        margin-bottom: 24px;
+      }
+
+      .app-card {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 18px;
+        padding: 20px;
+        border-radius: 16px;
+      }
+
+      .app-icon-wrap {
+        width: 76px;
+        height: 76px;
+        flex-basis: 76px;
+      }
+
+      .app-actions {
+        margin-top: 18px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .app-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .app-body {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn:active { transform: none; }
+    }
+  </style>
+
+  <script is:inline>
+    window.__PAGE_I18N__ = {
+      vi: {
+        _title: 'Dự án iOS — xVanDat',
+        _metaDesc: 'Các dự án ứng dụng iOS chạy trên TrollStore của xVanDat: IconChanger-TS, TrollVerify, RoleChat, Tag & LRC Editor, AudioDiagTS, ClearCFU và PanicDiag.',
+        skipIos: 'Đến danh sách dự án iOS',
+        heading: 'Các dự án iOS của mình',
+        pageDesc: 'Các ứng dụng iOS chạy trực tiếp trên TrollStore không cần jailbreak.',
+        listAria: 'Danh sách ứng dụng iOS',
+        descIconChanger: 'Tùy chỉnh trực tiếp biểu tượng ứng dụng iOS thông qua IconCache trên TrollStore, giữ nguyên hệ thống mà không cần jailbreak.',
+        descTrollVerify: 'Kiểm tra nhanh tình trạng thiết bị iOS nhằm phát hiện dấu hiệu bypass Activation Lock, ẩn iCloud hoặc chặn khôi phục cài đặt gốc (Factory Reset).',
+        descRoleChat: 'Ứng dụng trò chuyện nhập vai (roleplay) cùng AI hỗ trợ định dạng Markdown đầy đủ và kết nối linh hoạt với nhiều API từ các nền tảng AI khác nhau.',
+        descTagLrc: 'Chỉnh sửa thẻ metadata tệp âm thanh MP3 kết hợp trình biên tập lời bài hát LRC hiện đại, hỗ trợ tự động tra cứu thông tin bài hát từ Internet.',
+        descAudioDiag: 'Công cụ chẩn đoán phần cứng âm thanh trên TrollStore, hỗ trợ phát hiện sớm lỗi Audio IC — đặc biệt hữu ích cho dòng iPhone 7 và iPhone 7 Plus.',
+        descClearCfu: 'Gỡ bỏ gọn gàng các thông báo gợi ý cứng đầu trong ứng dụng Cài đặt iOS như cảnh báo đầy dung lượng iCloud hay nhắc cập nhật phiên bản mới.',
+        descPanicDiag: 'Phân tích tự động tệp nhật ký hệ thống IPS (Panic Full và Reset Counter) để khoanh vùng và chẩn đoán nguyên nhân lỗi phần cứng trên thiết bị iOS.',
+        openTrollStore: 'Mở bằng TrollStore',
+        viewSource: 'Xem mã nguồn',
+      },
+      en: {
+        _title: 'iOS Projects — xVanDat',
+        _metaDesc: 'Native TrollStore iOS apps by xVanDat: IconChanger-TS, TrollVerify, RoleChat, Tag & LRC Editor, AudioDiagTS, ClearCFU, and PanicDiag.',
+        skipIos: 'Skip to iOS projects',
+        heading: 'My iOS Projects',
+        pageDesc: 'Native iOS apps built for TrollStore — no jailbreak required.',
+        listAria: 'iOS apps list',
+        descIconChanger: 'Customize iOS app icons directly through IconCache on TrollStore, keeping your system intact without a jailbreak.',
+        descTrollVerify: 'Quickly inspect an iOS device for signs of Activation Lock bypass, hidden iCloud accounts, or blocked Factory Reset.',
+        descRoleChat: 'An AI roleplay chat app with full Markdown rendering and flexible support for multiple AI platform APIs.',
+        descTagLrc: 'Edit MP3 audio metadata alongside a modern LRC lyrics editor, complete with online song metadata lookup.',
+        descAudioDiag: 'A TrollStore hardware audio diagnostic tool for detecting Audio IC issues early — especially useful on iPhone 7 and iPhone 7 Plus.',
+        descClearCfu: 'Cleanly dismiss persistent Settings follow-up prompts on iOS, including iCloud storage warnings and software update nags.',
+        descPanicDiag: 'Automatically parse iOS IPS system logs (Panic Full and Reset Counter) to pinpoint and diagnose hardware faults.',
+        openTrollStore: 'Open in TrollStore',
+        viewSource: 'View Source',
+      },
+    };
+    if (window.__SITE__) window.__SITE__.applyLang(window.__SITE__.getLang());
+  </script>
+</BaseLayout>
