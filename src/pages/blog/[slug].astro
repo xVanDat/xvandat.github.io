@@ -275,6 +275,58 @@ const otherLang = post.data.lang === 'vi' ? 'en' : 'vi';
       margin: 1.6em 0;
     }
 
+    .prose :global(figure) {
+      margin: 1.75em 0;
+    }
+
+    .prose :global(figure img) {
+      margin: 0;
+    }
+
+    .prose :global(figcaption) {
+      margin-top: 10px;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .prose :global(.figure-compact) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .prose :global(.figure-compact img) {
+      max-width: min(360px, 100%);
+    }
+
+    .prose :global(.img-compare) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 1.75em 0;
+      align-items: start;
+    }
+
+    .prose :global(.img-compare figure) {
+      margin: 0;
+    }
+
+    .prose :global(.img-compare img) {
+      width: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .prose :global(.img-compare) {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .prose :global(table) {
       width: 100%;
       border-collapse: collapse;

@@ -11,6 +11,11 @@ Skydive cho phép bạn điều khiển máy tính bằng giọng nói hoặc c�
 
 Thay vì liên tục chụp ảnh màn hình để phân tích rồi mới thực hiện từng hành động, Skydive có thể quan sát màn hình theo thời gian thực, trực tiếp di chuyển chuột, gõ phím và tương tác với các phần mềm trên máy tính. Thậm chí, nó còn có thể bắt đầu thực hiện yêu cầu ngay cả khi bạn chưa nói hết câu.
 
+<figure class="figure-compact">
+  <img src="/blog/thu-chatgpt-skydive/skydive-ui.png" alt="Giao diện thanh điều khiển ChatGPT Skydive trên Windows" width="320" height="128">
+  <figcaption>Giao diện điều khiển tối giản của ChatGPT Skydive khi chạy trên Windows.</figcaption>
+</figure>
+
 Bạn có thể yêu cầu Skydive thực hiện đủ loại tác vụ, chẳng hạn như:
 
 - Mở FL Studio và [nấu một con beat](https://youtu.be/1v_evend4Vc)
@@ -26,7 +31,20 @@ Skydive có thể nhìn vào một tấm sketch gốc, sau đó trực tiếp s�
 
 Điều đáng nói ở đây là nó không sử dụng một mô hình tạo ảnh theo cách thông thường để generate ra một bức ảnh hoàn chỉnh, mà trực tiếp thao tác với các công cụ vẽ, tương tự như cách một người sử dụng phần mềm.
 
-Trong bản demo này, mình chỉ sử dụng Microsoft Paint để minh hoạ khả năng của Skydive. Nếu sử dụng những phần mềm chuyên nghiệp hơn như Photoshop, Clip Studio Paint hay Krita, với nhiều công cụ và khả năng kiểm soát nét vẽ hơn, kết quả có tiềm năng trở nên chi tiết và thuyết phục hơn nữa.
+Trong bản demo này, mình chỉ sử dụng Microsoft Paint để minh hoạ khả năng của Skydive. Dưới đây là kết quả khi mình thử với [ảnh gốc của Ame-chan](https://www.deviantart.com/kintreatransparents/art/Ame-Chan-Render-1174053076) và phiên bản do Skydive trực tiếp tái tạo lại bằng các công cụ vẽ cơ bản trên Paint:
+
+<div class="img-compare">
+  <figure>
+    <img src="/blog/thu-chatgpt-skydive/ame-chan-original.jpg" alt="Ảnh gốc Ame-chan dùng làm mẫu cho Skydive">
+    <figcaption>Ảnh gốc Ame-chan</figcaption>
+  </figure>
+  <figure>
+    <img src="/blog/thu-chatgpt-skydive/ame-chan-skydive.png" alt="Tranh Ame-chan do ChatGPT Skydive tự vẽ lại trên Microsoft Paint">
+    <figcaption>Phiên bản Skydive tái tạo lại trên Microsoft Paint</figcaption>
+  </figure>
+</div>
+
+Nếu sử dụng những phần mềm chuyên nghiệp hơn như Photoshop, Clip Studio Paint hay Krita, với nhiều công cụ và khả năng kiểm soát nét vẽ hơn, kết quả có tiềm năng trở nên chi tiết và thuyết phục hơn nữa.
 
 Một vấn đề khác đáng quan tâm là khả năng nhận diện tác phẩm do AI tạo ra.
 
