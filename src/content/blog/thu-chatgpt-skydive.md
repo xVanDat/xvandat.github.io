@@ -50,11 +50,11 @@ Một vấn đề khác đáng quan tâm là khả năng nhận diện tác ph�
 
 Do Skydive trực tiếp sử dụng phần mềm vẽ trên máy tính thay vì xuất ảnh từ một mô hình tạo ảnh chuyên dụng, sản phẩm cuối cùng không nhất thiết phải chứa những dấu nhận diện AI như SynthID hay metadata về nguồn gốc AI.
 
-Mình cũng đã thử kiểm tra trực tiếp tấm ảnh do Skydive vẽ trên công cụ kiểm tra SynthID của Google ([synthid.com/image-detection](https://synthid.com/image-detection)), và kết quả hoàn toàn không phát hiện được dấu vết AI:
+Mình cũng đã thử kiểm tra trực tiếp tấm ảnh do Skydive vẽ trên công cụ kiểm tra SynthID của Google ([synthid.com/image-detection](https://synthid.com/image-detection)), và kết quả cho thấy không phát hiện watermark SynthID:
 
 <figure class="figure-compact">
-  <img src="/blog/thu-chatgpt-skydive/synthid-check.jpg" alt="Kết quả kiểm tra trên công cụ SynthID của Google báo không phát hiện dấu vết AI">
-  <figcaption>Kết quả kiểm tra tấm ảnh Skydive vẽ trên Microsoft Paint qua công cụ SynthID của Google.</figcaption>
+  <img src="/blog/thu-chatgpt-skydive/synthid-check.jpg" alt="Kết quả kiểm tra trên công cụ SynthID của Google báo không phát hiện watermark SynthID">
+  <figcaption>Kết quả kiểm tra tấm ảnh Skydive vẽ trên Microsoft Paint qua công cụ SynthID của Google (không phát hiện watermark SynthID).</figcaption>
 </figure>
 
 Về bản chất, đây vẫn là sản phẩm được tạo ra bởi AI, chỉ khác ở phương thức thực hiện.
